@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>عيد سعيد ✨</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Tahoma;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(
+180deg,
+#120024,
+#1b0b4f,
+#07163d
+);
+color:white;
+}
+
+#bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+overflow:hidden;
+}
+
+.floating{
+position:absolute;
+opacity:.8;
+animation:float linear infinite;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh)
+rotate(0deg);
+}
+
+100%{
+transform:translateY(-150px)
+rotate(360deg);
+}
+
+}
+
+.screen{
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,.35);
+}
+
+.mainBtn{
+
+width:100px;
+height:100px;
+border:none;
+border-radius:50%;
+font-size:40px;
+cursor:pointer;
+
+background:linear-gradient(
+45deg,
+#7a00ff,
+#243cff
+);
+
+color:white;
+
+box-shadow:
+0 0 20px #7a00ff;
+
+transition:.4s;
+}
+
+.mainBtn:hover{
+
+transform:scale(1.1);
+
+}
+
+.page{
+
+display:none;
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+padding:30px;
+
+overflow-y:auto;
+
+background:rgba(0,0,0,.75);
+
+animation:fade .8s;
+
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0px);
+}
+
+}
+
+.text{
+
+font-size:20px;
+
+line-height:2.2;
+
+white-space:pre-wrap;
+
+}
+
+.btn{
+
+margin-top:30px;
+
+padding:15px 30px;
+
+border:none;
+
+border-radius:30px;
+
+font-size:18px;
+
+cursor:pointer;
+
+background:linear-gradient(
+45deg,
+#7a00ff,
+#243cff
+);
+
+color:white;
+
+}
+
+h1{
+
+margin-bottom:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="bg"></div>
+
+<div class="screen" id="home">
+
+<button class="mainBtn"
+onclick="openMessage()">
+❓
+</button>
+
+</div>
+
+<div class="page" id="messagePage">
+
+<div class="text" id="typingText"></div>
+
+<button
+class="btn"
+id="challengeButton"
+style="display:none"
+onclick="openChallenges()">
+
+التحديات
+
+</button>
+
+</div>
+
+
+<div class="page" id="challengePage">
+
+<div class="text">
+
+<h1>
+التحديات المجبورة
+</h1>
+
+طبعاً عندش ٤ تحديات وكل تحدي لازم تخلصيه عشان الجائزه مالش + التحديات لازم تكون ب ترتيبببب والتحديات تخلص خلال ٣ ايام نبدا ؟ نبدا يالله…..
+
+<br><br>
+
+أول تحدي :
+تعطيني ٥ أسباب ليش أنا شخص رهيب 
+
+<br><br>
+
+ثاني تحدي :
+نصور مع بعضض
+
+<br><br>
+
+ثالث تحدي :
+اكون اول من اشوف كشختش ل ثلاث ايام العيد
+
+<br><br>
+
+رابع تحدي :
+ترسمي سنوره في ورقه مع دليل تصوير كل جزء من الرسمه خلال ٣ ايام
+
+<br><br>
+
+البونس :
+
+تصوري غداش وعشاش واي شي تاكليه لمده ثلاث اييام
+
+<br><br>
+
+وبسس قدامش التوفيق في هذه المهماتتتت ✨
+
+<br><br>
+
+<button class="btn"
+onclick="backHome()">
+
+العودة للصفحة الرئيسية
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let icons=[
+"😺",
+"✨",
+"⭐",
+"🐾"
+];
+
+for(let i=0;i<40;i++){
+
+let item=
+document.createElement("div");
+
+item.className=
+"floating";
+
+item.innerHTML=
+icons[Math.floor(
+Math.random()*
+icons.length
+)];
+
+item.style.left=
+Math.random()*100+"%";
+
+item.style.fontSize=
+(Math.random()*25+20)
++"px";
+
+item.style.animationDuration=
+(Math.random()*12+8)
++"s";
+
+item.style.animationDelay=
+Math.random()*5+"s";
+
+document
+.getElementById("bg")
+.appendChild(item);
+
+}
+
+
+let text=`السلام عليكم معنا اليوم رقم ٤ عيدنا هذا رقم ٤
+
+ف أولاً لانك داخله قائمه الاولى هذي قائمه التعريفيه :
+
+كل عام وإأنتِ بخير يا كُل عيد لي وكل سنه وانتي طيبه ومن العايدين والفايزين . وينعاد علينا وعليجججج
+
+المهم هذا رابع عيد لنا مع بعض ف لأنه رابع عيد لنا...
+
+الله يديمش لي كل الاعياد يارب وكل عيد نعيد فيه مع بعض ويكون احلا من العيد الي قبله باذن لله
+
+شوفي حبيبتي انتي الله يديمش لي يارب ويفرحش
+
+احبش ياعيدي وكل عام وانتي بخير ✨🖤`;
+
+let done=false;
+
+function openMessage(){
+
+document.getElementById(
+"home"
+).style.display="none";
+
+document.getElementById(
+"messagePage"
+).style.display="block";
+
+if(done) return;
+
+let i=0;
+
+function type(){
+
+if(i<text.length){
+
+document
+.getElementById(
+"typingText"
+)
+
+.innerHTML +=
+text.charAt(i);
+
+i++;
+
+setTimeout(
+type,
+35
+);
+
+}
+
+else{
+
+document
+.getElementById(
+"challengeButton"
+)
+
+.style.display=
+"block";
+
+done=true;
+
+}
+
+}
+
+type();
+
+}
+
+function openChallenges(){
+
+document
+.getElementById(
+"messagePage"
+)
+
+.style.display=
+"none";
+
+document
+.getElementById(
+"challengePage"
+)
+
+.style.display=
+"block";
+
+}
+
+function backHome(){
+
+document
+.getElementById(
+"challengePage"
+)
+
+.style.display=
+"none";
+
+document
+.getElementById(
+"home"
+)
+
+.style.display=
+"flex";
+
+}
+
+</script>
+
+</body>
+</html>
